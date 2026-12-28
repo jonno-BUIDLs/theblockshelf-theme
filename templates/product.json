@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main-product": {
@@ -66,7 +75,6 @@
         },
         "sticky_buy_button": {
           "type": "sticky_buy_button",
-          "disabled": false,
           "settings": {}
         }
       },
@@ -169,7 +177,7 @@
           "settings": {
             "icon": "none",
             "heading": "Shipping & returns",
-            "content": "<p>Minted on demand, just for you. Shipped within 5 business days; after that, delivery's in the hands of Aus Post. Ironic that we're at the mercy of a third-party intermediary. Amiright? Shipping cost is calculated at checkout. And if the intermediaries are slogging you too hard, drop RUGGEDBYSHIPPING at checkout and I'll cover the rest.</p>",
+            "content": "<p>Minted on demand, just for you. Shipped within 5 business days; after that, delivery's in the hands of Aus Post. Ironic that we're at the mercy of a third-party intermediary. Amiright? Shipping cost is calculated at checkout.</p>",
             "metafields": ""
           }
         }

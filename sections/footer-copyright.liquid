@@ -23,6 +23,11 @@
         endif
         echo powered_by_link
       -%}
+      {%- comment -%} EU withdrawal function: the law requires this link to stay prominent. {%- endcomment -%}
+      {%- assign withdrawal_page = pages['withdraw-from-contract'] -%}
+      {%- if withdrawal_page.url != blank -%}
+        <p><a href="{{ withdrawal_page.url }}" class="underline">EU customers: withdraw from contract here</a></p>
+      {%- endif -%}
       {%- if section.settings.show_policy -%}
         <ul class="flex flex-wrap gap-3 justify-center lg:justify-start">
           {%- for policy in shop.policies -%}

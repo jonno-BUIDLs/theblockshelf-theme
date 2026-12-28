@@ -123,8 +123,17 @@
               <span class="bs-cart-page__rail-amount" data-bs-subtotal>{{ cart.total_price | money }}</span>
             </div>
 
+            {%- liquid
+              assign bs_ships_in = '5 days'
+              for item in cart.items
+                if item.product.template_suffix == 'book' or item.product.template_suffix == 'explainabull'
+                  assign bs_ships_in = '5–15 days'
+                  break
+                endif
+              endfor
+            -%}
             <p class="bs-cart-page__rail-note">
-              Shipping &amp; taxes calculated at checkout. Minted on demand · ships in 5 days · Adelaide, AU.
+              Shipping &amp; taxes calculated at checkout. Minted on demand · ships in {{ bs_ships_in }} · Adelaide, AU.
             </p>
 
             <button type="submit" name="checkout" class="bs-cart-page__checkout">
@@ -140,7 +149,7 @@
 
             <div class="bs-cart-page__reassure">
               <div><span>Minted on</span><strong>Demand</strong></div>
-              <div><span>Ships in</span><strong>5 days</strong></div>
+              <div><span>Ships in</span><strong>{{ bs_ships_in }}</strong></div>
               <div><span>Studio</span><strong>Adelaide, AU</strong></div>
             </div>
           </div>

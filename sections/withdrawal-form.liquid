@@ -1,0 +1,142 @@
+{%- comment -%}
+  EU withdrawal function (Directive 2011/83/EU, Article 11a).
+  Step 1 collects name, order and email. Step 2 confirms and submits.
+  The labels "Withdraw from contract here" and "Confirm withdrawal" are set by law: don't reword them.
+  Submissions reach the store inbox as a contact form email. The law also requires an emailed
+  acknowledgement with the content, date and time, which Shopify does not send automatically.
+{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .withdrawal__step { display: grid; gap: 1.5rem; }
+  .withdrawal__step[hidden], .withdrawal [hidden] { display: none; }
+  .withdrawal__review { margin-top: 1rem; display: grid; gap: .75rem; overflow-wrap: anywhere; }
+  .withdrawal__review dt { font-weight: 700; }
+  .withdrawal__review dd { margin: 0; }
+  .withdrawal__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+</style>
+
+<div class="section section--padding">
+  <div class="page-width page-width--narrow relative">
+    <div class="title-wrapper text-center">
+      <h1 class="heading title-lg tracking-heading">Withdraw from contract here</h1>
+    </div>
+
+    {%- assign form_id = 'WithdrawalForm-' | append: section.id -%}
+    {%- form 'contact', id: form_id, class: 'withdrawal' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="rte" role="status">
+          <p><strong>Got it. Your withdrawal has been submitted.</strong></p>
+          <p>We'll email you an acknowledgement with the details and the date and time you sent it. Hold off posting anything back until we tell you where to send it.</p>
+          <p>Nothing in your inbox within a day or so? Email <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>.</p>
+        </div>
+      {%- else -%}
+        {%- if form.errors -%}
+          {%- assign form_errors = form.errors | default_errors -%}
+          {%- render 'alert', status: 'error', content: form_errors -%}
+        {%- endif -%}
+
+        <input type="hidden" name="contact[Request]" value="EU WITHDRAWAL FROM CONTRACT">
+        <input type="hidden" name="contact[Submitted at (UTC)]" value="" data-submitted-at>
+
+        <div class="withdrawal__step" data-step="details">
+          <div class="rte">
+            <p>In the EU? You can cancel your order within 14 days of delivery, no reason needed. Fill this in, check it, confirm it. Done.</p>
+            <p>Not in the EU, or something's wrong with your order? Our <a href="/policies/refund-policy">refund policy</a> has you covered.</p>
+          </div>
+          <div class="field field--full">
+            <input class="input is-floating" type="text" id="WithdrawalName-{{ section.id }}" name="contact[Name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}" placeholder="Your name" required data-review="name">
+            <label class="label is-floating" for="WithdrawalName-{{ section.id }}">Your name</label>
+          </div>
+          <div class="field field--full">
+            <input class="input is-floating" type="text" id="WithdrawalOrder-{{ section.id }}" name="contact[Order number]" placeholder="Order number" required data-review="order">
+            <label class="label is-floating" for="WithdrawalOrder-{{ section.id }}">Order number (it's in your confirmation email)</label>
+          </div>
+          <div class="field field--full">
+            <input class="input is-floating" type="email" id="WithdrawalEmail-{{ section.id }}" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email | default: customer.email | escape }}" placeholder="Email for your acknowledgement" required data-review="email">
+            <label class="label is-floating" for="WithdrawalEmail-{{ section.id }}">Email for your acknowledgement</label>
+          </div>
+          <div class="field field--full">
+            <input class="input is-floating" type="text" id="WithdrawalItems-{{ section.id }}" name="contact[Items]" placeholder="Items (optional)" data-review="items">
+            <label class="label is-floating" for="WithdrawalItems-{{ section.id }}">Items (leave blank for the whole order)</label>
+          </div>
+          <div class="withdrawal__actions" data-continue-row hidden>
+            <button type="button" class="button button--primary" data-continue>Continue</button>
+          </div>
+        </div>
+
+        <div class="withdrawal__step" data-step="confirm">
+          <div data-review-block hidden>
+            <h2 class="heading title-sm" tabindex="-1" data-review-heading>Check your details</h2>
+            <dl class="withdrawal__review">
+              <div><dt>Name</dt><dd data-out="name"></dd></div>
+              <div><dt>Order number</dt><dd data-out="order"></dd></div>
+              <div><dt>Items</dt><dd data-out="items"></dd></div>
+              <div><dt>We'll send your acknowledgement to</dt><dd data-out="email"></dd></div>
+            </dl>
+          </div>
+          <p>I withdraw from my contract for the purchase of the goods in this order.</p>
+          <input type="hidden" name="contact[body]" value="I withdraw from my contract for the purchase of the goods in this order.">
+          <div class="withdrawal__actions">
+            <button type="submit" class="button button--primary">Confirm withdrawal</button>
+            <button type="button" class="reversed-link" data-back hidden>Go back and edit</button>
+          </div>
+          <div class="rte text-sm">
+            {% # theme-check-disable TranslationKeyExists %}
+            {{- 'shopify.online_store.spam_detection.disclaimer_html' | t -}}
+            {% # theme-check-enable TranslationKeyExists %}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>
+
+<script>
+  (() => {
+    const form = document.getElementById({{ form_id | json }});
+    const details = form && form.querySelector('[data-step="details"]');
+    if (!details) return;
+    const confirm = form.querySelector('[data-step="confirm"]');
+    const show = (reviewing) => {
+      details.hidden = reviewing;
+      confirm.hidden = !reviewing;
+    };
+    form.querySelectorAll('[data-continue-row], [data-review-block], [data-back]').forEach((el) => { el.hidden = false; });
+    show(false);
+
+    const review = () => {
+      const fields = [...details.querySelectorAll('[data-review]')];
+      const invalid = fields.find((field) => !field.checkValidity());
+      if (invalid) { invalid.reportValidity(); return; }
+      fields.forEach((field) => {
+        form.querySelector(`[data-out="${field.dataset.review}"]`).textContent = field.value.trim() || 'Whole order';
+      });
+      show(true);
+      form.querySelector('[data-review-heading]').focus();
+    };
+    form.querySelector('[data-continue]').addEventListener('click', review);
+    form.querySelector('[data-back]').addEventListener('click', () => {
+      show(false);
+      details.querySelector('[data-review]').focus();
+    });
+    details.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && event.target.matches('input')) { event.preventDefault(); review(); }
+    });
+    form.addEventListener('submit', () => {
+      form.querySelector('[data-submitted-at]').value = new Date().toISOString();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "EU withdrawal form",
+  "settings": [
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Top padding", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Bottom padding", "default": 120 }
+  ]
+}
+{% endschema %}

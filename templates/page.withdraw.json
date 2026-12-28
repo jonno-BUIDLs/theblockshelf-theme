@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "withdrawal-form", "settings": { "padding_top": 72, "padding_bottom": 120 } }
+  },
+  "order": ["main"]
+}

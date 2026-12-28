@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main-product": {
@@ -66,7 +75,6 @@
         },
         "sticky_buy_button": {
           "type": "sticky_buy_button",
-          "disabled": false,
           "settings": {}
         }
       },
@@ -108,7 +116,7 @@
           "settings": {
             "icon": "rocket",
             "heading": "Shipping Information",
-            "text": "<p>Dispatched from our Aussie storage, or printed on demand internationally. Like the Bitcoin blockchain, decentralized and trustless, your goodies may take a few extra block confirmations to reach you. Shipped within 5 business days; after that, it's in the hands of Aus Post. Shipping cost is calculated at checkout.</p>",
+            "text": "<p>Dispatched from our Aussie storage, or printed on demand internationally. Like the Bitcoin blockchain, decentralized and trustless, your goodies may take a few extra block confirmations to reach you. Books sent from Australia ship within 5 business days. Books printed on demand overseas take up to 15 business days to print, but usually sooner. After that, it's in the hands of the carrier. Shipping cost is calculated at checkout.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle",
             "color_text": "#b45309",
@@ -160,7 +168,7 @@
           "settings": {
             "icon": "none",
             "heading": "Shipping & returns",
-            "content": "<p>Dispatched from our Aussie storage, or printed on demand internationally. Either way, I'll work out the earliest block height to get your goods moving. Shipped within 5 business days; after that, delivery's in the hands of Aus Post. Ironic that we're at the mercy of a third-party intermediary. Amiright? Shipping cost is calculated at checkout. And if the intermediaries are slogging you too hard, drop RUGGEDBYSHIPPING at checkout and I'll cover the rest.</p>",
+            "content": "<p>Dispatched from our Aussie storage, or printed on demand internationally. Either way, I'll work out the earliest block height to get your goods moving. Books sent from Australia ship within 5 business days. Books printed on demand overseas take up to 15 business days to print, but usually sooner. After that, delivery's in the hands of the carrier. Ironic that we're at the mercy of a third-party intermediary. Amiright? Shipping cost is calculated at checkout. In some countries I print your book closer to you. It may take a little longer, but it stops you getting rugged by shipping. And where postage still slogs you too hard, I cover part of the bill. You'll see a note at checkout.</p>",
             "metafields": ""
           }
         }

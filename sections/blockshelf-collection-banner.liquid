@@ -43,6 +43,12 @@
 
   assign products_count = collection.products_count | default: collection.all_products_count
   assign dispatch = section.settings.dispatch_days | default: '3 days'
+  for bs_product in collection.products limit: 50
+    if bs_product.template_suffix == 'book' or bs_product.template_suffix == 'explainabull'
+      assign dispatch = '5–15 days'
+      break
+    endif
+  endfor
   assign sticker = section.settings.sticker_text | default: 'minted on demand'
 
   assign tile_1 = section.settings.image_1
