@@ -1864,3 +1864,29 @@ details[open] .bs-details-plus { transform: rotate(45deg); }
   content: none !important;
   border: 0 !important;
 }
+
+
+/* HEADER FIX 2026-12-28: the logo and icon columns were equal width, so on
+   laptop screens the currency button spilled left over the menu. Side columns
+   now never shrink below their contents, and link spacing tightens to keep the
+   menu on one line. Below 1366px there is no room for the currency button; the
+   announcement bar shows the same selector. */
+body[data-bs-fonts] .header__navigation .menu__item { letter-spacing: 0.12em; }
+@media screen and (min-width: 1024px) {
+  .header--left-center {
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+  .header--left-center .header__navigation .list-menu { flex-wrap: nowrap; }
+  .header--left-center .header__navigation .menu__item { white-space: nowrap; }
+}
+@media screen and (min-width: 1024px) and (max-width: 1599px) {
+  .header--left-center { column-gap: 20px; }
+  body[data-bs-fonts] .header--left-center .header__navigation .menu__item,
+  body[data-bs-fonts] .header--left-center .header__navigation .btn-duplicate { padding-inline: 10px; }
+}
+@media screen and (min-width: 1024px) and (max-width: 1365px) {
+  .header--left-center .header__icons .header__menu { display: none; }
+}
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  body[data-bs-fonts] .header--left-center .header__navigation .menu__item { padding-inline: 7px; letter-spacing: 0.03em; }
+}
